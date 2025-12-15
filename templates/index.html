@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Breast Cancer Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h1>Breast Cancer Prediction System</h1>
+    <a href="/metrics" style="color:white; margin-left:20px;">Metrics</a>
+    <button class="toggle-btn" onclick="toggleDark()">🌙</button>
+</nav>
+
+<!-- MAIN CARD -->
+<div class="container fade-in">
+    <h2>Enter Medical Feature Values</h2>
+
+    <!-- Accuracy -->
+    <p class="accuracy">Model Accuracy: <strong>96.5%</strong></p>
+
+    <form action="/predict" method="post" class="grid-form" onsubmit="showLoader()">
+
+        <!-- FEATURE LABELS -->
+        {% set features = [
+        "Mean Radius","Mean Texture","Mean Perimeter","Mean Area","Mean Smoothness",
+        "Mean Compactness","Mean Concavity","Mean Concave Points","Mean Symmetry","Mean Fractal Dimension",
+        "Radius Error","Texture Error","Perimeter Error","Area Error","Smoothness Error",
+        "Compactness Error","Concavity Error","Concave Points Error","Symmetry Error","Fractal Dimension Error",
+        "Worst Radius","Worst Texture","Worst Perimeter","Worst Area","Worst Smoothness",
+        "Worst Compactness","Worst Concavity","Worst Concave Points","Worst Symmetry","Worst Fractal Dimension"
+        ] %}
+
+        {% for i in range(30) %}
+        <input type="number" step="any" name="feature{{ i }}" placeholder="{{ features[i] }}" required>
+        {% endfor %}
+
+        <div class="button-wrapper">
+            <button type="submit" class="predict-btn">
+                <span id="btn-text">Predict</span>
+                <span class="loader" id="loader"></span>
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+function showLoader() {
+    document.getElementById("btn-text").style.display = "none";
+    document.getElementById("loader").style.display = "inline-block";
+}
+
+function toggleDark() {
+    document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>

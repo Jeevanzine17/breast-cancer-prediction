@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- NEUTRAL NAVBAR -->
+<nav class="navbar">
+    <h1>Breast Cancer Prediction System</h1>
+</nav>
+
+<!-- RESULT CARD -->
+<div class="result-container fade-in">
+    {% if "Malignant" in prediction %}
+    <div class="result-card danger">
+        <div class="icon">⚠️</div>
+        <h2>Malignant</h2>
+        <p>Cancer Detected</p>
+    </div>
+    {% else %}
+    <div class="result-card safe">
+        <div class="icon">✅</div>
+        <h2>Benign</h2>
+        <p>No Cancer Detected</p>
+    </div>
+    {% endif %}
+</div>
+
+<!-- BUTTON -->
+<div style="text-align:center; margin-bottom:40px">
+    <a href="/" class="back-btn">Go Back</a>
+</div>
+
+</body>
+</html>

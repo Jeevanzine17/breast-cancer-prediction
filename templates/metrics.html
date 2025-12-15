@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Model Metrics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h1>Model Evaluation Metrics</h1>
+</nav>
+
+<div class="container fade-in" style="text-align:center">
+    <h2>Confusion Matrix</h2>
+    <img src="{{ url_for('static', filename='metrics/confusion_matrix.png') }}" width="400">
+
+    <h2 style="margin-top:40px">ROC Curve</h2>
+    <img src="{{ url_for('static', filename='metrics/roc_curve.png') }}" width="400">
+
+    <br><br>
+    <a href="/" class="back-btn">Go Back</a>
+</div>
+
+</body>
+</html>
